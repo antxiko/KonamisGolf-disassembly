@@ -21,7 +21,7 @@ proc opcion {nombre porDefecto} {
     return $porDefecto
 }
 
-set ::SALIDA [opcion GOLF_SALIDA {C:/Users/Antxiko/Documents/DES_ASM/GOLF_DISAM/work/omsx}]
+set ::SALIDA [opcion GOLF_SALIDA {C:/Users/Antxiko/Documents/DES_ASM/desensamblados/GOLF_DISAM/work/omsx}]
 set ::HOYO [opcion GOLF_HOYO 1]
 file mkdir $::SALIDA
 set ::n 0
