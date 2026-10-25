@@ -56,3 +56,27 @@ short.
 And so the hole can be looked at from four angles, three tables of 48 codes
 (0x5471, 0x54A1 and 0x54D1) **rotate the cell codes**, with the game keeping four
 grids: one unrotated, two rotated and one reversed.
+
+## Code shared with other Konami cartridges
+
+This disassembly has been compared, instruction by instruction, with
+every other Konami one in the series. A block counts when the same
+instructions, at least six of them from a label to its `ret` or its
+unconditional jump, are in both cartridges; the addresses are left
+aside, because they change from one cartridge to the next. Of the
+other 57, **32** have at least one block in common with this one;
+these are the ones that share the most:
+
+| Cartridge | Blocks | Instructions | For example (here = there) |
+|---|---:|---:|---|
+| [Konami's Baseball](https://antxiko.github.io/KonamisBaseball-disassembly/) | 34 | 552 | `corre_el_canal_nota_larga` (0x7449) = `lee_una_nota_larga` |
+| [Konami's Tennis](https://antxiko.github.io/KonamisTennis-disassembly/) | 25 | 405 | `corre_el_canal_nota_larga` (0x7449) = `manda_de_la_melodia` |
+| [Hyper Olympic 1](https://antxiko.github.io/HyperOlympic1-disassembly/) | 20 | 279 | `titulo_espera` (0x4110) = `SUBE_EL_ROTULO` |
+| [Hyper Olympic 2](https://antxiko.github.io/HyperOlympic2-disassembly/) | 19 | 227 | `replica_los_tercios` (0x4322) = `COPIA_VRAM_A_VRAM` |
+| [Hyper Sports 1](https://antxiko.github.io/HyperSports1-disassembly/) | 5 | 58 | `arranca_el_sonido_repite` (0x7318) = `SUMA_BONUS_7BFC` |
+| [Magical Tree](https://antxiko.github.io/MagicalTree-disassembly/) | 5 | 65 | `corre_el_canal_nota` (0x73E9) = `lee_la_nota_de_la_partitura` |
+| [Konami's Ping Pong](https://antxiko.github.io/KonamisPingPong-disassembly/) | 5 | 49 | `toca_el_mezclador` (0x7333) = `pon_el_mezclador` |
+
+The whole matrix, the 58 cartridges against each other, is on
+[The routines](https://antxiko.github.io/MSX-disassembly-database/THE-ROUTINES.html) in the series database, along
+with the method and the program that measures it.

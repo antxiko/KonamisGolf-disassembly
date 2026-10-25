@@ -57,3 +57,27 @@ que decide si el golpe sale a medias.
 Y para poder mirar el hoyo desde cuatro ángulos, tres tablas de 48 códigos
 (0x5471, 0x54A1 y 0x54D1) **giran los códigos de casilla**, y el juego mantiene
 cuatro rejillas: una sin girar, dos giradas y una del revés.
+
+## Código compartido con otros cartuchos de Konami
+
+Este desensamblado se ha comparado, instrucción por instrucción, con
+todos los demás de Konami de la serie. Cuenta un bloque cuando las
+mismas instrucciones, al menos seis desde una etiqueta hasta su `ret`
+o su salto sin condición, están en los dos cartuchos; las direcciones
+no se miran, porque cambian de un cartucho a otro. De los otros 57,
+**32** tienen al menos un bloque en común con este; estos son los
+que más comparten:
+
+| Cartucho | Bloques | Instrucciones | Por ejemplo (aquí = allí) |
+|---|---:|---:|---|
+| [Konami's Baseball](https://antxiko.github.io/KonamisBaseball-disassembly/es/) | 34 | 552 | `corre_el_canal_nota_larga` (0x7449) = `lee_una_nota_larga` |
+| [Konami's Tennis](https://antxiko.github.io/KonamisTennis-disassembly/es/) | 25 | 405 | `corre_el_canal_nota_larga` (0x7449) = `manda_de_la_melodia` |
+| [Hyper Olympic 1](https://antxiko.github.io/HyperOlympic1-disassembly/es/) | 20 | 279 | `titulo_espera` (0x4110) = `SUBE_EL_ROTULO` |
+| [Hyper Olympic 2](https://antxiko.github.io/HyperOlympic2-disassembly/es/) | 19 | 227 | `replica_los_tercios` (0x4322) = `COPIA_VRAM_A_VRAM` |
+| [Hyper Sports 1](https://antxiko.github.io/HyperSports1-disassembly/es/) | 5 | 58 | `arranca_el_sonido_repite` (0x7318) = `SUMA_BONUS_7BFC` |
+| [Magical Tree](https://antxiko.github.io/MagicalTree-disassembly/es/) | 5 | 65 | `corre_el_canal_nota` (0x73E9) = `lee_la_nota_de_la_partitura` |
+| [Konami's Ping Pong](https://antxiko.github.io/KonamisPingPong-disassembly/es/) | 5 | 49 | `toca_el_mezclador` (0x7333) = `pon_el_mezclador` |
+
+La matriz entera, los 58 cartuchos entre sí, está en
+[Las rutinas](https://antxiko.github.io/MSX-disassembly-database/es/LAS-RUTINAS.html) de la base de datos de la
+serie, con el método y el programa que la mide.
