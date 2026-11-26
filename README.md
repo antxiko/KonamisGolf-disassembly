@@ -55,12 +55,12 @@ decompressors the Z80 runs, and they are checked against openMSX's VRAM across
 
 | | |
 |---|---|
-| [Getting started](docs/GETTING-STARTED.md) | what you need and what each command does |
+| [Getting started](docs/UNDER-THE-HOOD.md) | what you need and what each command does |
 | [The game](docs/THE-GAME.md) | nine holes, par 36, and a wind that pushes not harder but more often |
-| [The cartridge](docs/THE-CARTRIDGE.md) | the header, the upside-down screen and why it carries no hidden mark |
-| [The code](docs/THE-CODE.md) | the script interpreter, the holes and the tile mirror |
-| [Findings](docs/FINDINGS.md) | what the binary says |
-| [In the emulator](docs/IN-THE-EMULATOR.md) | what can be measured, and how |
-| [Open questions](docs/OPEN-QUESTIONS.md) | what is not settled yet |
+| [The cartridge](docs/UNDER-THE-HOOD.md) | the header, the upside-down screen and why it carries no hidden mark |
+| [The code](docs/UNDER-THE-HOOD.md) | the script interpreter, the holes and the tile mirror |
+| [Findings](docs/CURIOSITIES.md) | what the binary says |
+| [In the emulator](docs/UNDER-THE-HOOD.md) | what can be measured, and how |
+| [Open questions](docs/CURIOSITIES.md) | what is not settled yet |
 
 See `LEGAL-NOTICE.md`.

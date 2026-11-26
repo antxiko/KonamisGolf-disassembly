@@ -56,12 +56,12 @@ en **385.199 bytes con cero diferencias**.
 
 | | |
 |---|---|
-| [Empezar](docs/es/EMPEZAR.md) | qué hace falta y qué hace cada orden |
+| [Empezar](docs/es/POR-DENTRO.md) | qué hace falta y qué hace cada orden |
 | [El juego](docs/es/EL-JUEGO.md) | nueve hoyos, par 36, y un viento que no empuja más fuerte sino más a menudo |
-| [El cartucho](docs/es/EL-CARTUCHO.md) | la cabecera, la pantalla del revés y por qué no lleva marca oculta |
-| [El código](docs/es/EL-CODIGO.md) | el intérprete de guiones, los hoyos y el espejo de tiles |
-| [Hallazgos](docs/es/HALLAZGOS.md) | lo que dice el binario |
-| [En el emulador](docs/es/EN-EL-EMULADOR.md) | qué se puede medir, y cómo |
-| [Preguntas abiertas](docs/es/PREGUNTAS-ABIERTAS.md) | lo que aún no está cerrado |
+| [El cartucho](docs/es/POR-DENTRO.md) | la cabecera, la pantalla del revés y por qué no lleva marca oculta |
+| [El código](docs/es/POR-DENTRO.md) | el intérprete de guiones, los hoyos y el espejo de tiles |
+| [Hallazgos](docs/es/CURIOSIDADES.md) | lo que dice el binario |
+| [En el emulador](docs/es/POR-DENTRO.md) | qué se puede medir, y cómo |
+| [Preguntas abiertas](docs/es/CURIOSIDADES.md) | lo que aún no está cerrado |
 
 Ver `AVISO-LEGAL.md`.

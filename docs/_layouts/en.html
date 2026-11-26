@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La música — Konami&#x27;s Golf (Konami, 1985)</title>
+<title>{{ page.title }} — Konami's Golf (Konami, 1985)</title>
 <style>
 :root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
   --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
@@ -82,35 +82,6 @@ footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
 .galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
 audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
 </style>
-<div class="w"><nav class="top"><a href="index.html">Portada</a><a href="EMPEZAR.html">Empezar</a><a href="EL-JUEGO.html">El juego</a><a href="EL-CARTUCHO.html">El cartucho</a><a href="EL-CODIGO.html">El código</a><a href="LA-MUSICA.html" style=color:var(--tinta)>La música</a><a href="HALLAZGOS.html">Hallazgos</a><a href="EN-EL-EMULADOR.html">En el emulador</a><a href="PREGUNTAS-ABIERTAS.html">Preguntas abiertas</a><a href="../THE-MUSIC.html" style="margin-left:auto;color:var(--oro)">English</a></nav>
-<h1 id="la-musica">La música</h1>
-<p>Todo lo que suena aquí sale de ejecutar el motor de sonido del cartucho (<code>corre_el_sonido</code>, 0x7359, y <code>pide_un_sonido</code>, 0x72C0, que le reparte los canales; lo llama la interrupción en 0x4031) en un Z80 emulado, cuadro a cuadro y a 60 por segundo, igual que lo llama el juego. Lo que el motor escribe en el PSG pasa a sonido con un AY-3-8910 (<code>tools/musica.py</code>). Cada MP3 es la pieza entera hasta donde vuelve a empezar, más 8 segundos de la vuelta apagándose; las que no se repiten acaban donde acaba el motor.</p>
-<h2 id="cotejado-con-openmsx">Cotejado con openMSX</h2>
-<p>Las escrituras al PSG se han comparado cuadro a cuadro con las de openMSX (C-BIOS MSX1 japonés). En todos los cuadros el PSG queda igual:</p>
-<ul><li>«empieza la partida» (0x87) entera, 282 cuadros;</li><li>el fin de la partida (0x8A) entero, 331 cuadros.</li></ul>
-<p>El timbre no está cotejado: es el de un AY-3-8910 de manual, no una grabación del emulador. Las sondas están en <code>tools/omsx_psg.tcl</code> y <code>tools/coteja_psg.py</code>.</p>
-<h2 id="como-se-pide-una-pieza">Cómo se pide una pieza</h2>
-<p><code>pide_un_sonido</code> recibe el número en A y no hace nada en el modo de exhibición (0xE002): la demo se juega en silencio. Los números bajos son efectos (1 el silbido de la bola, 3 el golpe...) y del 0x86 en adelante hay música. Cada ficha ocupa once bytes desde 0xE661 y 0xE660 guarda la copia del mezclador del PSG, que el arranque deja en 0xB8. Las pistas «de la tabla» están en la tabla de pistas pero ninguna rutina las pide con un <code>ld a</code>.</p>
-<h2 id="las-musicas">Las músicas</h2>
-<p><b>Empieza la partida</b> (0x87)</p>
-<p>Lo pide <code>empieza_la_partida</code>; dura 4,7 s.</p>
-<audio controls preload="none" src="../audio/musica_87.mp3?v=1733aee8"></audio>
-<p><b>El fin de la partida</b> (0x8A)</p>
-<p>Lo pide <code>fin_de_la_partida</code>; dura 5,5 s.</p>
-<audio controls preload="none" src="../audio/musica_8A.mp3?v=8f1a2c64"></audio>
-<p><b>El hoyo acabado</b> (0x86)</p>
-<p>Lo pide <code>hoyo_acabado_espera</code>; dura 2,2 s.</p>
-<audio controls preload="none" src="../audio/musica_86.mp3?v=b16f7056"></audio>
-<p><b>Una pista de la tabla</b> (0x88)</p>
-<p>Lo pide ninguna llamada directa: está en la tabla de pistas; dura 5,5 s.</p>
-<audio controls preload="none" src="../audio/musica_88.mp3?v=fb6ec2f1"></audio>
-<p><b>Otra pista de la tabla</b> (0x89)</p>
-<p>Lo pide ninguna llamada directa: está en la tabla de pistas; dura 5,5 s.</p>
-<audio controls preload="none" src="../audio/musica_89.mp3?v=cb6854fd"></audio>
-<p><b>Una tercera pista de la tabla</b> (0x8B)</p>
-<p>Lo pide ninguna llamada directa: está en la tabla de pistas; dura 5,5 s.</p>
-<audio controls preload="none" src="../audio/musica_8B.mp3?v=2f82aaa8"></audio>
-<p><b>Una cuarta pista de la tabla</b> (0x8C)</p>
-<p>Lo pide ninguna llamada directa: está en la tabla de pistas; dura 5,5 s.</p>
-<audio controls preload="none" src="../audio/musica_8C.mp3?v=0d1e5c2e"></audio>
-<footer><p><em>Konami's Golf</em> lo publico Konami para MSX; su numero de catalogo es RC-723 y son 16 KB. Todos los derechos sobre el juego siguen siendo de sus titulares. Este trabajo es de preservacion, estudio y documentacion, y la imagen del cartucho no se distribuye.</p></footer></div>
+<div class="w"><nav class="top"><a href="index.html"{% if page.name == "index.md" %} style=color:var(--tinta){% endif %}>Home</a><span style="opacity:.35">|</span><a href="THE-GAME.html"{% if page.name == "THE-GAME.md" %} style=color:var(--tinta){% endif %}>The game</a><a href="THE-PICTURES.html"{% if page.name == "THE-PICTURES.md" %} style=color:var(--tinta){% endif %}>What the cartridge draws</a><a href="THE-MUSIC.html"{% if page.name == "THE-MUSIC.md" %} style=color:var(--tinta){% endif %}>The music</a><span style="opacity:.35">|</span><a href="CURIOSITIES.html"{% if page.name == "CURIOSITIES.md" %} style=color:var(--tinta){% endif %}>Curiosities</a><span style="opacity:.35">|</span><a href="UNDER-THE-HOOD.html"{% if page.name == "UNDER-THE-HOOD.md" %} style=color:var(--tinta){% endif %}>Under the hood</a><a href="es/{% case page.name %}{% when "THE-GAME.md" %}EL-JUEGO.html{% when "THE-PICTURES.md" %}LAS-IMAGENES.html{% when "THE-MUSIC.md" %}LA-MUSICA.html{% when "CURIOSITIES.md" %}CURIOSIDADES.html{% when "UNDER-THE-HOOD.md" %}POR-DENTRO.html{% else %}index.html{% endcase %}" style="margin-left:auto;color:var(--oro)">Castellano</a></nav>
+{{ content }}
+<footer><p><em>Konami's Golf</em> was published by Konami for the MSX; its catalogue number is RC-723 and it is 16 KB. All rights in the game remain with their holders. This is preservation, study and documentation work, and the cartridge image is not distributed.</p></footer></div>
